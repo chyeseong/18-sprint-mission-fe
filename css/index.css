@@ -32,8 +32,7 @@
   --error-red: #f74747;
 }
 body {
-  width: 120rem;
-  margin: 0 auto;
+  margin: 0;
   font-family: "Pretendard", sans-serif;
 }
 
@@ -94,8 +93,6 @@ nav {
 main {
   padding-top: 4.375rem;
   flex: 1;
-  position: relative;
-  isolation: isolate;
 }
 
 /* =========================
@@ -107,7 +104,6 @@ main {
   justify-content: center;
   align-items: flex-end;
   width: 100%;
-  max-width: 120rem;
   height: 33.75rem;
   background-color: var(--primary-50);
 }
@@ -237,9 +233,8 @@ main {
   justify-content: center;
   align-items: center;
   width: 100%;
-  max-width: 120rem;
   height: 45rem;
-  padding: 8.625rem 21.375rem;
+  padding: 8.625rem 0;
   background-color: var(--primary-0);
 }
 
@@ -304,11 +299,9 @@ main {
   justify-content: center;
   align-items: center;
   width: 100%;
-  max-width: 120rem;
   height: 45rem;
-  padding: 8.625rem 22.5rem;
+  padding: 8.625rem 0;
   background-color: var(--primary-0);
-  margin: 0 auto;
 }
 
 .register_inner {
@@ -413,10 +406,7 @@ main {
 ========================= */
 
 footer {
-  position: sticky;
-  left: 0;
-  width: 100vw;
-  max-width: 100%;
+  width: 100%;
   height: 10rem;
   padding: 2rem clamp(1rem, 10.4167vw, 12.5rem);
   background-color: var(--gray-900);
@@ -472,58 +462,3 @@ footer {
 /* =========================
    1920px 이상 섹션 배경 확장
 ========================= */
-
-@media (min-width: 120rem) {
-  .hero,
-  .hot_item,
-  .search,
-  .register,
-  .trust {
-    position: relative;
-    z-index: 0;
-  }
-
-  .hero::before,
-  .hot_item::before,
-  .search::before,
-  .register::before,
-  .trust::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100vw;
-    height: 100%;
-    z-index: -1;
-  }
-
-  .hero::before,
-  .trust::before {
-    background-color: var(--primary-50);
-  }
-
-  .hot_item::before,
-  .search::before,
-  .register::before {
-    background-color: var(--primary-0);
-  }
-}
-@media (min-width: 120rem) {
-  footer {
-    position: relative;
-    z-index: 0;
-  }
-
-  footer::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100vw;
-    height: 100%;
-    background-color: var(--gray-900);
-    z-index: -1;
-  }
-}
