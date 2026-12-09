@@ -28,6 +28,10 @@ HTML과 CSS를 활용하여 웹 페이지를 구성하고, 사용자 친화적�
 
 - Netlify를 이용한 웹 페이지 배포 예정
 
+## 배포 주소
+
+https://codeitsprintmission2cjm.netlify.app/
+
 ## 주요 기능
 
 - 로그인 페이지
