@@ -43,12 +43,9 @@ main {
   flex: 1;
 }
 footer {
-  position: sticky;
-  left: 0;
-  width: 100vw;
-  max-width: 100%;
+  width: 100%;
   height: 10rem;
-  padding: 2rem clamp(1rem, 10.4167vw, 12.5rem);
+  padding: 2rem 12.5rem;
   background-color: var(--gray-900);
 }
 

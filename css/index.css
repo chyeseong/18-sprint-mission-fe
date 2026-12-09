@@ -171,7 +171,6 @@ main {
   justify-content: center;
   align-items: center;
   width: 100%;
-  max-width: 120rem;
   height: 45rem;
   background-color: var(--primary-0);
 }
@@ -459,6 +458,3 @@ footer {
   width: 1.25rem;
   height: 1.25rem;
 }
-/* =========================
-   1920px 이상 섹션 배경 확장
-========================= */
