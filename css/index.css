@@ -42,7 +42,7 @@ body {
 
 nav {
   height: 4.375rem;
-  padding: 0.5625rem clamp(1rem, 10.4167vw, 12.5rem);
+  padding: 0.5625rem 12.5rem;
   border-bottom: 0.0625rem solid var(--gray-350);
   position: fixed;
   top: 0;
@@ -408,7 +408,7 @@ main {
 footer {
   width: 100%;
   height: 10rem;
-  padding: 2rem clamp(1rem, 10.4167vw, 12.5rem);
+  padding: 2rem 12.5rem;
   background-color: var(--gray-900);
 }
 
