@@ -1,0 +1,21 @@
+{
+  "name": "codeitsprint",
+  "version": "1.0.0",
+  "description": "판다마켓의 로그인 및 회원가입 페이지를 구현하는 스프린트 미션입니다.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chyeseong/18-sprint-mission-fe.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/chyeseong/18-sprint-mission-fe/issues"
+  },
+  "homepage": "https://github.com/chyeseong/18-sprint-mission-fe#readme"
+}
