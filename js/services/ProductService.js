@@ -1,4 +1,4 @@
-import { requestWithAwait, jsonOptions } from "../api.js";
+import { requestWithAwait, jsonOptions, getMissingFields } from "../api.js";
 
 export async function getProductList(
   page = 1,
@@ -22,20 +22,20 @@ export async function getProduct(productId) {
   );
 }
 
-export async function createProduct({
-  name,
-  description,
-  price,
-  tags,
-  images,
-}) {
+export async function createProduct(data) {
+  const fields = ["name", "description", "price", "tags", "images"];
+  const missing = getMissingFields(data, fields);
+  if (missing.length > 0) {
+    throw new Error(`필수값 누락: ${missing.join(", ")}`);
+  }
+
+  const { name, description, price, tags, images } = data;
   return requestWithAwait(
     "/products",
     jsonOptions("POST", { name, description, price, tags, images }),
     "상품 생성 실패",
   );
 }
-
 export async function patchProduct(productId, data) {
   return requestWithAwait(
     `/products/${productId}`,

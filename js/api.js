@@ -1,36 +1,25 @@
 export const BASE_URL = "https://panda-market-api.vercel.app";
 
-// Article용: .then / .catch 방식
+// Article용: .then 방식
 export function requestWithThen(path, options, errorMessage) {
-  return fetch(`${BASE_URL}${path}`, options)
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error(`${errorMessage}: ${response.status}`);
-      }
-      return response.json();
-    })
-    .catch((error) => {
-      console.error(error);
-      throw error;
-    });
+  return fetch(`${BASE_URL}${path}`, options).then((response) => {
+    if (!response.ok) {
+      throw new Error(`${errorMessage}: ${response.status}`);
+    }
+    return response.json();
+  });
 }
 
 // Product용: async / await 방식
 export async function requestWithAwait(path, options, errorMessage) {
-  try {
-    const response = await fetch(`${BASE_URL}${path}`, options);
+  const response = await fetch(`${BASE_URL}${path}`, options);
 
-    if (!response.ok) {
-      throw new Error(`${errorMessage}: ${response.status}`);
-    }
-
-    return await response.json();
-  } catch (error) {
-    if (error.name !== "AbortError") console.error(error);
-    throw error;
+  if (!response.ok) {
+    throw new Error(`${errorMessage}: ${response.status}`);
   }
-}
 
+  return response.json();
+}
 // POST, PATCH 공통 요청 옵션
 export function jsonOptions(method, body) {
   return {
@@ -53,4 +42,12 @@ export function getProducts(
     { signal },
     "상품을 불러오지 못했어요",
   );
+}
+// 비어 있는 필수값 찾기 (0은 유효한 값)
+export function getMissingFields(data, fields) {
+  return fields.filter((field) => {
+    const value = data[field];
+    if (Array.isArray(value)) return value.length === 0;
+    return value === undefined || value === null || String(value).trim() === "";
+  });
 }

@@ -20,11 +20,11 @@ async function testArticleCRUD() {
     const articles = await getArticleList();
     console.log("게시글 목록:", articles);
 
-    const newArticle = await createArticle(
-      "미션 3 테스트 게시글",
-      "게시글 CRUD 테스트입니다.",
-      "https://picsum.photos/300/300",
-    );
+    const newArticle = await createArticle({
+      title: "미션 3 테스트 게시글",
+      content: "게시글 CRUD 테스트입니다.",
+      image: "https://picsum.photos/300/300",
+    });
     console.log("게시글 생성:", newArticle);
 
     const articleId = newArticle.id;
@@ -32,11 +32,10 @@ async function testArticleCRUD() {
     const article = await getArticle(articleId);
     console.log("게시글 상세 조회:", article);
 
-    const updatedArticle = await patchArticle(
-      articleId,
-      "미션 3 수정 게시글",
-      "게시글 수정 테스트입니다.",
-    );
+    const updatedArticle = await patchArticle(articleId, {
+      title: "미션 3 수정 게시글",
+      content: "게시글 수정 테스트입니다.",
+    });
     console.log("게시글 수정:", updatedArticle);
 
     const deletedArticle = await deleteArticle(articleId);

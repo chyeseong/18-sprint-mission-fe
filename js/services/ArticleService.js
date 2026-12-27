@@ -1,4 +1,4 @@
-import { requestWithThen, jsonOptions } from "../api.js";
+import { requestWithThen, jsonOptions, getMissingFields } from "../api.js";
 
 export function getArticleList(
   page = 1,
@@ -22,7 +22,12 @@ export function getArticle(articleId) {
   );
 }
 
-export function createArticle(title, content, image) {
+export function createArticle({ title, content, image }) {
+  const missing = getMissingFields({ title, content }, ["title", "content"]);
+  if (missing.length > 0) {
+    return Promise.reject(new Error(`필수값 누락: ${missing.join(", ")}`));
+  }
+
   return requestWithThen(
     "/articles",
     jsonOptions("POST", { title, content, image }),
@@ -30,10 +35,10 @@ export function createArticle(title, content, image) {
   );
 }
 
-export function patchArticle(articleId, title, content, image) {
+export function patchArticle(articleId, data) {
   return requestWithThen(
     `/articles/${articleId}`,
-    jsonOptions("PATCH", { title, content, image }),
+    jsonOptions("PATCH", data),
     "게시글 수정 실패",
   );
 }
