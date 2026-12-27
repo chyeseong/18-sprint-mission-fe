@@ -1,16 +1,58 @@
-# React + Vite
+# 스프린트 미션 4 - 판다마켓 중고마켓
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React로 만든 반응형 중고마켓 페이지입니다.
 
-Currently, two official plugins are available:
+## 실행 방법
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+- 중고마켓: `/`
+- 랜딩 페이지: `/main.html`
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 요구사항 체크리스트
 
-## Expanding the ESLint configuration
+### 기본 요구사항
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- [ ] GitHub에 스프린트 미션 PR 생성
+- [x] React 사용
+- [x] PC, Tablet, Mobile 디자인의 중고마켓 페이지
+- [x] 중고마켓 페이지를 `/`에 표시
+- [x] 상단 네비게이션 바와 푸터를 랜딩 페이지와 같은 규칙으로 구성
+- [x] `GET /products`로 상품 데이터 조회
+  - [x] 페이지네이션
+  - [x] 최신순 / 좋아요순 드롭다운 정렬
+  - [x] 상품 검색
+- [x] 베스트 상품은 `orderBy=favorite`으로 조회
+
+### 심화 요구사항
+
+- [x] 커스텀 hook 활용 (`usePageSize`, `useProducts`)
+- [x] 화면 크기별 카드 열 수 적용
+- [x] 화면 크기에 맞춰 `pageSize` 설정
+
+| 화면    | 너비           | 베스트 상품 | 전체 상품 (`pageSize`) |
+| ------- | -------------- | ----------- | ---------------------- |
+| Desktop | 1200px 이상    | 4열         | 5열 (10개)             |
+| Tablet  | 744px ~ 1199px | 2열         | 3열 (6개)              |
+| Mobile  | 743px 이하     | 1열         | 2열 (4개)              |
+
+## 폴더 구조
+
+```
+src/
+├─ components/   Navbar, Footer, BestProducts, AllProducts, ProductCard, Pagination
+├─ hooks/        usePageSize, useProducts
+├─ pages/        MarketPage, market.css
+├─ App.jsx
+└─ main.jsx
+js/api.js        API 요청
+public/img/      이미지
+```
+
+## 추가 작업
+
+- 이전 요청 취소 처리 (`AbortController`)
+- 랜딩 페이지 태블릿·모바일 대응 (시안 없이 임의로 정한 값)
