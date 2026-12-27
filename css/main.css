@@ -458,3 +458,220 @@ footer {
   width: 1.25rem;
   height: 1.25rem;
 }
+/* 공통 Navbar / Footer 반응형 */
+@media (max-width: 1199px) {
+  .gnb {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  footer {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .gnb {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .gnb .gnb-left {
+    gap: 8px;
+    font-size: 14px;
+  }
+
+  .gnb .gnb-left img {
+    display: block;
+    width: 81px;
+    height: auto;
+  }
+
+  .gnb .gnb-inner > a:last-child {
+    width: 88px;
+    height: 42px;
+    padding: 0;
+  }
+
+  footer {
+    height: auto;
+    min-height: 160px;
+    padding: 32px 16px;
+  }
+
+  .footer-inner {
+    flex-wrap: wrap;
+    height: auto;
+    row-gap: 24px;
+  }
+
+  .footer-inner p {
+    order: 3;
+    width: 100%;
+  }
+}
+.gnb .gnb-left {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.gnb .gnb-left a {
+  all: unset;
+  cursor: pointer;
+}
+.gnb .gnb-menu {
+  font-weight: 700;
+  color: #4b5563;
+  white-space: nowrap;
+}
+/* 랜딩 본문: 태블릿·모바일 */
+@media (max-width: 1199px) {
+  .hero,
+  .hot-item,
+  .search,
+  .register,
+  .trust {
+    height: auto;
+    padding: 3rem 1.5rem 0;
+  }
+  .hero-inner,
+  .hot-item-inner,
+  .search-inner,
+  .register-inner,
+  .trust-inner {
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    gap: 1.5rem;
+  }
+  .search-inner {
+    flex-direction: column-reverse;
+  }
+  .hero-inner img,
+  .hot-item-inner img,
+  .search-inner img,
+  .register-inner img,
+  .trust-inner img {
+    width: 100%;
+    max-width: 46rem;
+    height: auto;
+  }
+  .hero-content,
+  .hot-item-text,
+  .search-text,
+  .register-text,
+  .trust-text {
+    width: 100%;
+    height: auto;
+    padding: 0;
+  }
+  .hero-content {
+    align-items: center;
+    text-align: center;
+  }
+  .hero-content h1,
+  .hero-content a,
+  .search-text p,
+  .register-text p,
+  .trust-text h2 {
+    width: auto;
+    height: auto;
+    white-space: normal;
+  }
+  .hero-content a {
+    padding: 1rem 4rem;
+  }
+  .trust {
+    margin-top: 3rem;
+  }
+  .trust-text {
+    text-align: center;
+  }
+  footer {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (max-width: 743px) {
+  .hero,
+  .hot-item,
+  .search,
+  .register,
+  .trust {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+  .hot-item-text h3,
+  .search-text h3,
+  .register-text h3,
+  .trust-text h2 {
+    font-size: 1.5rem;
+  }
+  .hot-item-text p,
+  .search-text p,
+  .register-text p {
+    font-size: 1rem;
+    line-height: 1.625rem;
+  }
+  footer {
+    height: auto;
+    min-height: 10rem;
+    padding: 2rem 1rem;
+  }
+  .footer-inner {
+    flex-wrap: wrap;
+    height: auto;
+    row-gap: 1.5rem;
+  }
+  .footer-inner p {
+    order: 3;
+    width: 100%;
+  }
+}
+.gnb-inner .gnb-left .gnb-menu {
+  display: inline;
+  width: auto;
+  height: auto;
+  padding: 0;
+  background: none;
+  font-family: "Pretendard", sans-serif;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.625rem;
+  color: #4b5563;
+  text-decoration: none;
+  white-space: nowrap;
+}
+/* 로그인 버튼: 모든 화면 공통 */
+.gnb-inner > a:last-child {
+  width: 5.5rem;
+  height: 2.625rem;
+  padding: 0;
+}
+
+/* 모바일 헤더 메뉴 간격 */
+@media (max-width: 743px) {
+  .gnb .gnb-left {
+    gap: 0.5rem;
+  }
+}
+/* 헤더 간격: 로고-메뉴 20px, 메뉴끼리 30px */
+.gnb .gnb-left {
+  gap: 1.25rem;
+}
+.gnb .gnb-menu + .gnb-menu {
+  margin-left: 0.625rem;
+}
+@media (max-width: 743px) {
+  .gnb .gnb-left {
+    gap: 0.5rem;
+  }
+  .gnb .gnb-menu + .gnb-menu {
+    margin-left: 0;
+  }
+}

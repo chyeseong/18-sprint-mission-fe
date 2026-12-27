@@ -1,4 +1,4 @@
-export const BASE_URL = "https://panda-market-api-crud.vercel.app";
+export const BASE_URL = "https://panda-market-api.vercel.app";
 
 // Article용: .then / .catch 방식
 export function requestWithThen(path, options, errorMessage) {
@@ -26,7 +26,7 @@ export async function requestWithAwait(path, options, errorMessage) {
 
     return await response.json();
   } catch (error) {
-    console.error(error);
+    if (error.name !== "AbortError") console.error(error);
     throw error;
   }
 }
@@ -38,4 +38,19 @@ export function jsonOptions(method, body) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
   };
+}
+
+export function getProducts(
+  { page = 1, pageSize = 10, orderBy = "recent", keyword = "" } = {},
+  signal,
+) {
+  const query = new URLSearchParams({ page, pageSize, orderBy });
+
+  if (keyword) query.set("keyword", keyword);
+
+  return requestWithAwait(
+    `/products?${query}`,
+    { signal },
+    "상품을 불러오지 못했어요",
+  );
 }

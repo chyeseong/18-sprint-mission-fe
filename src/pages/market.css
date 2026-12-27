@@ -1,0 +1,244 @@
+/* 본문 */
+main {
+  width: 100%;
+  max-width: 77rem;
+  margin: 0 auto;
+  padding: 5.875rem 1rem 8.75rem;
+}
+main h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 2rem;
+  color: #111827;
+}
+main section:first-of-type {
+  margin-bottom: 2.5rem;
+}
+
+/* 상품 목록, 카드 */
+.best-grid,
+.product-grid {
+  display: grid;
+  margin-top: 1rem;
+}
+.best-grid {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+.product-grid {
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2.5rem 1.5rem;
+}
+.card {
+  min-width: 0;
+}
+.card-image {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 1rem;
+}
+.card-name {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5rem;
+}
+.card-price {
+  display: block;
+  margin-top: 0.375rem;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.625rem;
+}
+.card-like {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.125rem;
+  color: #4b5563;
+}
+
+/* 검색, 등록, 정렬 */
+.toolbar {
+  display: grid;
+  grid-template-columns: 1fr 20.3125rem auto auto;
+  column-gap: 0.75rem;
+  align-items: center;
+}
+.search-input,
+.register-button,
+.order-select {
+  height: 2.625rem;
+  font-family: inherit;
+}
+.search-input {
+  width: 100%;
+  padding: 0.5625rem 1.25rem 0.5625rem 1rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: #f3f4f6;
+}
+.register-button {
+  width: 8.3125rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: #3692ff;
+  color: #f3f4f6;
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.order-select {
+  width: 8.125rem;
+  padding: 0 1.25rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  background-color: #fff;
+}
+
+/* 페이지 번호 */
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 0.25rem;
+  margin-top: 2.5rem;
+}
+.pagination button {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 50%;
+  background: #fff;
+  font-family: inherit;
+}
+.pagination button:disabled {
+  opacity: 0.3;
+}
+.pagination button:disabled:not(:first-child):not(:last-child) {
+  opacity: 1;
+  background: #2f80ed;
+  color: #fff;
+}
+
+/* 헤더 */
+.gnb .gnb-left {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.gnb .gnb-left a {
+  all: unset;
+  cursor: pointer;
+}
+.gnb .gnb-menu {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.625rem;
+  color: #4b5563;
+  white-space: nowrap;
+}
+.gnb .gnb-inner > a:last-child {
+  width: 5.5rem;
+  height: 2.625rem;
+  padding: 0;
+}
+
+@media (max-width: 1199px) {
+  .gnb,
+  footer,
+  main {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  .best-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.625rem;
+  }
+  .product-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem 1rem;
+  }
+  .toolbar {
+    grid-template-columns: 1fr 15rem auto auto;
+  }
+}
+
+@media (max-width: 743px) {
+  .gnb,
+  main {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .gnb .gnb-left {
+    gap: 0.5rem;
+  }
+  .gnb .gnb-left img {
+    display: block;
+    width: 5.0625rem;
+    height: auto;
+  }
+  .best-grid {
+    grid-template-columns: 1fr;
+  }
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem 0.5rem;
+  }
+  .toolbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.5rem;
+  }
+  .toolbar h2 {
+    grid-area: 1 / 1;
+  }
+  .register-button {
+    grid-area: 1 / 2;
+  }
+  .search-form {
+    grid-area: 2 / 1;
+  }
+  .order-select {
+    grid-area: 2 / 2;
+    appearance: none;
+    width: 2.625rem;
+    padding: 0;
+    color: transparent;
+    background: #fff url("/img/ic_sort.svg") center / 1.5rem no-repeat;
+  }
+  .order-select option {
+    color: #111827;
+  }
+  footer {
+    height: auto;
+    min-height: 10rem;
+    padding: 2rem 1rem;
+  }
+  .footer-inner {
+    flex-wrap: wrap;
+    height: auto;
+    row-gap: 1.5rem;
+  }
+  .footer-inner p {
+    order: 3;
+    width: 100%;
+  }
+}
+/* 헤더 간격: 로고-메뉴 20px, 메뉴끼리 30px */
+.gnb .gnb-left {
+  gap: 1.25rem;
+}
+.gnb .gnb-menu + .gnb-menu {
+  margin-left: 0.625rem;
+}
+@media (max-width: 743px) {
+  .gnb .gnb-left {
+    gap: 0.5rem;
+  }
+  .gnb .gnb-menu + .gnb-menu {
+    margin-left: 0;
+  }
+}
